@@ -570,16 +570,21 @@ function drawTitle() {
   drawFx();
 }
 
+// Played from the Trocadero Arcade website (phil526.github.io): the settings menu then offers
+// "Back to arcade", which opens the arcade's home page. Hidden on the Claude link and elsewhere (?arcade shows it anywhere).
+const ARCADE = location.hostname === 'phil526.github.io' || new URLSearchParams(location.search).has('arcade');
+const goToArcade = () => { setTimeout(() => { location.href = 'https://phil526.github.io/'; }, 200); };
 // ---------- menu (sound, music, start again) ----------
 function openMenu() { G.menu = { sel: 0 }; sfx('tick'); }
 function drawMenu() {
   ctx.save(); ctx.fillStyle = 'rgba(40,24,48,0.5)'; ctx.fillRect(0, 0, SCENE_W, SCENE_H); ctx.restore();
-  panel(SCENE_W / 2 - 220, 150, 440, 420, { plain: true }); text('Settings', SCENE_W / 2, 200, 30, { col: '#c24f3a', outline: false });
+  panel(SCENE_W / 2 - 220, 150, 440, ARCADE ? 500 : 420, { plain: true }); text('Settings', SCENE_W / 2, 200, 30, { col: '#c24f3a', outline: false });
   BTN = [];
   button('snd', SCENE_W / 2 - 160, 240, 320, 64, 'Sound: ' + (SAVE.sound ? 'On' : 'Off'));
   button('mus', SCENE_W / 2 - 160, 320, 320, 64, 'Music: ' + (SAVE.music ? 'On' : 'Off'));
   button('reset', SCENE_W / 2 - 160, 400, 320, 64, G.menu.confirm ? 'Sure? Tap again' : 'Start again');
   button('close', SCENE_W / 2 - 160, 480, 320, 64, 'Carry on');
+  if (ARCADE) button('arcade', SCENE_W / 2 - 160, 560, 320, 64, 'Back to arcade');
   drawButtons();
 }
 
@@ -618,8 +623,8 @@ function updateHover() {
 function act() { // a tap, a click or A at the cursor
   audioInit(); updateHover(); const h = G.hover;
   if (G.scene === 'title') { sfx('chime'); enterGarden(); return; }
+  if (G.menu) { if (h && h.btn) menuBtn(h.btn); return; }   // the settings menu sits on top of any dialog, so it takes the tap first
   if (G.dialog) { const d = G.dialog; if (d.t < 0.5 * d.lines[d.i][1].length / 70) { d.t = 99; return; } dialogNext(); return; }
-  if (G.menu) { if (h && h.btn) menuBtn(h.btn); return; }
   if (h && h.btn) return pressBtn(h.btn);
   if (G.scene === 'square') {
     if (h && h.keep) return pickKeepsake(h.keep);
@@ -663,6 +668,7 @@ function menuBtn(id) {
   else if (id === 'mus') { SAVE.music = !SAVE.music; setMusic(SAVE.music); }
   else if (id === 'reset') { if (G.menu.confirm) { SAVE = newSave(); save(); G.menu = null; G.scene = 'title'; return; } G.menu.confirm = true; return; }
   else if (id === 'close') G.menu = null;
+  else if (id === 'arcade') { goToArcade(); return; }
   save();
 }
 function back() {
