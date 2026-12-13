@@ -562,6 +562,7 @@ function drawAlbum() {
 
 // ---------- title ----------
 function drawTitle() {
+  if (window.FSB) FSB.menu(); // full screen button, top right, while the title shows
   const tb = IMG.bg_title ? 'bg_title' : 'bg_garden'; drawSprite(tb, SCENE_W / 2, SCENE_H, SCENE_W / IMG[tb].width);
   if (!IMG.bg_title) { text('Halvane in Bloom', SCENE_W / 2, 200, 72, {}); }
   BTN = [];
