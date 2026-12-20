@@ -723,7 +723,7 @@ function jump(dx, dy) { // move the cursor to the nearest thing in that directio
   if (G.held) { G.held.x = clamp(c.x + dx * (best ? 0 : 40), 0, SCENE_W); G.held.y = clamp(c.y + dy * (best ? 0 : 40), 0, SCENE_H); c.x = G.held.x; c.y = G.held.y; }
 }
 function pollPad(dt) {
-  const pads = navigator.getGamepads ? navigator.getGamepads() : []; let p = null; for (const q of pads) if (q && q.connected) { p = q; break; }
+  const pads = navigator.getGamepads ? (globalThis.TrocaderoPad?.read() ?? navigator.getGamepads()) : []; let p = null; for (const q of pads) if (q && q.connected) { p = q; break; }
   if (!p) return;
   const b = (i) => !!(p.buttons[i] && p.buttons[i].pressed);
   const map = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, start: 9, up: 12, down: 13, left: 14, right: 15 };
