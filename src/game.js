@@ -574,7 +574,7 @@ function drawTitle() {
 // Played from the Trocadero Arcade website (phil526.github.io): the settings menu then offers
 // "Back to arcade", which opens the arcade's home page. Hidden on the Claude link and elsewhere (?arcade shows it anywhere).
 const ARCADE = /^(phil526\.github\.io|(www\.)?trocaderoarcade\.com)$/.test(location.hostname) || new URLSearchParams(location.search).has('arcade');
-const goToArcade = () => { setTimeout(() => { location.href = 'https://phil526.github.io/'; }, 200); };
+const goToArcade = () => { setTimeout(() => { location.href = (/trocaderoarcade\.com$/.test(location.hostname) ? location.origin + '/' : 'https://www.trocaderoarcade.com/'); }, 200); };
 // ---------- menu (sound, music, start again) ----------
 function openMenu() { G.menu = { sel: 0 }; sfx('tick'); }
 function drawMenu() {
